@@ -1,0 +1,7 @@
+.git/
+.dart_tool/
+build/
+*.lock
+.DS_Store
+.env
+.env.*

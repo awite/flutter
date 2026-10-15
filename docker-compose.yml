@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  flutter-build-apk:
+    build: .
+    container_name: flutter-builder
+    volumes:
+      - ./myapp:/app
+      - ./build-output:/output
+    command: >
+      sh -c "
+      flutter pub get &&
+      flutter build apk --release &&
+      cp build/app/outputs/apk/release/app-release.apk /output/
+      "
+
+  flutter-build-web:
+    build: .
+    container_name: flutter-web-builder
+    volumes:
+      - ./myapp:/app
+      - ./build-output:/output
+    command: >
+      sh -c "
+      flutter pub get &&
+      flutter build web --release &&
+      cp -r build/web /output/
+      "

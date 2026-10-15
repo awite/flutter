@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  flutter-web:
+    image: nginx:latest
+    container_name: flutter-web-server
+    ports:
+      - "8080:80"
+    volumes:
+      - ./build-output/web:/usr/share/nginx/html:ro
+    networks:
+      - flutter-network
+
+networks:
+  flutter-network:
+    driver: bridge
